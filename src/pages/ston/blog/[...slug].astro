@@ -18,6 +18,11 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props
+// Per-post cards come from `node scripts/og.mjs`; fall back to the default card if it hasn't been run yet.
+const ogCards = import.meta.glob('/public/og/blog/*.png', { query: '?url', eager: false })
+const ogImage = `/public/og/blog/${post.id}.png` in ogCards
+  ? `/og/blog/${post.id}.png`
+  : '/og/default.png'
 const { Content, headings } = await render(post)
 
 const formatDate = (date: Date) => {

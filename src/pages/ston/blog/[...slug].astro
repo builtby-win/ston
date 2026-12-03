@@ -44,6 +44,7 @@ const pathSegments = [
   backHref="/ston/blog/"
   wide
   type="article"
+  image={`/og/blog/${post.id}.png`}
   publishedTime={post.data.date.toISOString()}
   tags={post.data.tags}
   jsonLd={[
@@ -53,6 +54,7 @@ const pathSegments = [
       description: post.data.description,
       datePublished: post.data.date.toISOString(),
       dateModified: post.data.date.toISOString(),
+      image: `https://builtby.win/og/blog/${post.id}.png`,
       keywords: post.data.tags?.join(', '),
       mainEntityOfPage: `https://builtby.win/ston/blog/${dateStr}/${post.id}/`,
       author: { '@id': 'https://builtby.win/#winston' },

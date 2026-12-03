@@ -16,6 +16,8 @@ interface Props {
   backHref?: string
   wide?: boolean
   type?: 'website' | 'article'
+  /** Path to a 1200x630 PNG under /og/. */
+  image?: string
   publishedTime?: string
   tags?: string[]
   /** Extra schema.org nodes merged into the page's @graph. */
@@ -29,6 +31,7 @@ const {
   backHref = '/ston/',
   wide = false,
   type = 'website',
+  image = '/og/default.png',
   publishedTime,
   tags = [],
   jsonLd = [],
@@ -36,6 +39,7 @@ const {
 
 const site = (Astro.site ?? new URL('https://builtby.win')).origin
 const canonical = new URL(Astro.url.pathname, site).href
+const imageUrl = new URL(image, site).href
 const fullTitle = `${title} | ston`
 
 const crumbs = [
@@ -96,14 +100,18 @@ const structuredData = JSON.stringify({ '@context': 'https://schema.org', '@grap
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     {publishedTime && <meta property="article:published_time" content={publishedTime} />}
     {type === 'article' && <meta property="article:author" content="Winston Zhao" />}
     {tags.map((tag) => <meta property="article:tag" content={tag} />)}
 
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content={canonical} />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
 
     <script type="application/ld+json" set:html={structuredData} />
   </head>

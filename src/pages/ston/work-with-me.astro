@@ -9,6 +9,7 @@ const bookingHref = 'https://cal.com/builtbywin/20-min-ai-sprint-fit-call'
   description="A four-call AI app sprint for small-business owners whose work is spread across Shopify, Google Sheets, Drive, and email"
   pathSegments={[{ name: 'work-with-me', href: null }]}
   backHref="/ston/"
+  image="/og/work-with-me.png"
   jsonLd={[
     {
       '@type': 'Service',
@@ -117,6 +118,28 @@ const bookingHref = 'https://cal.com/builtbywin/20-min-ai-sprint-fit-call'
   </section>
 
   <section>
+    <h2>apps built this way</h2>
+    <p>
+      each of these was built by the business owner, using the workflow i teach in
+      <a href="https://zerostack.builtby.win/">zero stack</a>.
+    </p>
+    <ul class="case-studies">
+      <li>
+        <a href="https://cfwproductions.com/">cfw productions</a> — a new jersey video production
+        company (promo video, interviews, event coverage, freelance dp work) running its own site.
+      </li>
+      <li>
+        <a href="https://import-bonds.reddata.io/">import bonds</a> — a platform for us customs
+        bonds: wholesale rates, electronic filing and compliance monitoring for brokerages.
+      </li>
+      <li>
+        <a href="https://flash.handlworks.com/">flash</a> — the flash portal for handlworks, an
+        internal tool built around the team's existing workflow.
+      </li>
+    </ul>
+  </section>
+
+  <section>
     <h2>what happens next</h2>
     <ol>
       <li>
@@ -212,6 +235,10 @@ const bookingHref = 'https://cal.com/builtbywin/20-min-ai-sprint-fit-call'
   ol {
     margin: 0;
     padding-left: 1.25rem;
+  }
+
+  .case-studies li {
+    margin-bottom: 0.75rem;
   }
 
   ul {

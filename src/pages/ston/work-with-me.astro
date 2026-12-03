@@ -9,6 +9,23 @@ const bookingHref = 'https://cal.com/builtbywin/20-min-ai-sprint-fit-call'
   description="A four-call AI app sprint for small-business owners whose work is spread across Shopify, Google Sheets, Drive, and email"
   pathSegments={[{ name: 'work-with-me', href: null }]}
   backHref="/ston/"
+  jsonLd={[
+    {
+      '@type': 'Service',
+      name: 'AI app sprint',
+      serviceType: 'AI app development coaching',
+      description:
+        'A four-call sprint where a small-business owner builds a custom app on top of Shopify, Google Sheets, Drive and email, with hands-on AI coaching.',
+      provider: { '@id': 'https://builtby.win/#winston' },
+      areaServed: 'Worldwide',
+      offers: {
+        '@type': 'Offer',
+        price: '1500',
+        priceCurrency: 'USD',
+        url: 'https://builtby.win/ston/work-with-me/',
+      },
+    },
+  ]}
 >
   <header class="page-header">
     <h1>work-with-me/</h1>

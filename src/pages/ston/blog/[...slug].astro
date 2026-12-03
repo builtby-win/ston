@@ -43,6 +43,23 @@ const pathSegments = [
   pathSegments={pathSegments}
   backHref="/ston/blog/"
   wide
+  type="article"
+  publishedTime={post.data.date.toISOString()}
+  tags={post.data.tags}
+  jsonLd={[
+    {
+      '@type': 'BlogPosting',
+      headline: post.data.title,
+      description: post.data.description,
+      datePublished: post.data.date.toISOString(),
+      dateModified: post.data.date.toISOString(),
+      keywords: post.data.tags?.join(', '),
+      mainEntityOfPage: `https://builtby.win/ston/blog/${dateStr}/${post.id}/`,
+      author: { '@id': 'https://builtby.win/#winston' },
+      publisher: { '@id': 'https://builtby.win/#winston' },
+      isPartOf: { '@id': 'https://builtby.win/#website' },
+    },
+  ]}
 >
   <article class="post-layout">
     <header class="post-header">

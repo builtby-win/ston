@@ -60,6 +60,13 @@ export default defineConfig({
     mdx(),
     sitemap({
       filter: (page) => page !== 'https://builtby.win/',
+      // Leaf sitemaps of subdomain sites on Cloudflare (an index can't nest another index).
+      // classic-closet/maple-closet/dash serve none (SPA fallback/500); zerostack omitted:
+      // its sitemap lists builtby.win URLs (its site config is wrong).
+      customSitemaps: [
+        'https://back2vibing.builtby.win/sitemap-0.xml',
+        'https://maplem8.builtby.win/sitemap.xml',
+      ],
     }),
   ],
   vite: {

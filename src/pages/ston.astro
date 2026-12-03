@@ -27,6 +27,7 @@ const rawNotes = (await getCollection('raw', ({ data }) => !data.draft))
 
 const crawlLinks = [
   { href: '/ston/about/', label: 'about' },
+  { href: '/ston/work-with-me/', label: 'work with me' },
   { href: '/ston/blog/', label: 'blog' },
   { href: '/ston/raw/', label: 'raw notes' },
   ...rawNotes.map((note) => ({ href: note.url, label: note.title })),
@@ -48,6 +49,8 @@ const crawlLinks = [
     <title>builtby.win</title>
     <PostHog />
     <meta name="title" content="builtby.win" />
+    <link rel="alternate" type="application/rss+xml" title="builtby.win blog" href="/rss.xml" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="description" content="Apps and tools built by Winston" />
 
     <!-- Open Graph / Facebook -->
